@@ -189,7 +189,7 @@ dialog .bar button:hover{background:#57393f}
 <div id="starts">
 <figure style="--x:42%;--c:#0f352d"><img src="img/s1.webp" alt="숲에서 경계하는 리엔" loading="lazy"><figcaption><h3>로트 연합의 숲</h3><blockquote>“움직이지 마. 숨소리 하나라도 이상하면 쏜다.”</blockquote><p>인간을 증오하는 자들의 땅. 당신은 인간이다.</p></figcaption></figure>
 <figure style="--x:51%;--c:#14233f"><img src="img/g.webp" alt="성채 거리의 카일라" loading="lazy"><figcaption><h3>벨그라드의 거리</h3><blockquote>“처음 보는 얼굴에, 처음 보는 옷. 사람 맞냐, 너?”</blockquote><p>마지막 남은 인간의 성. 쓸모를 증명해야 살아남는다.</p></figcaption></figure>
-<figure style="--x:50%;--c:#2c2618"><img src="img/k11.webp" alt="대성당에서 놀란 엘리스" loading="lazy"><figcaption><h3>교단의 대성당</h3><blockquote>“...떨어졌어요. 정말로... 하늘 너머에서.”</blockquote><p>예언 속 이방인. 누군가는 구원이라, 누군가는 재앙이라 부른다.</p></figcaption></figure>
+<figure style="--x:50%;--c:#2c2618"><img src="img/k11.webp?v=2" alt="대성당에서 놀란 엘리스" loading="lazy"><figcaption><h3>교단의 대성당</h3><blockquote>“...떨어졌어요. 정말로... 하늘 너머에서.”</blockquote><p>예언 속 이방인. 누군가는 구원이라, 누군가는 재앙이라 부른다.</p></figcaption></figure>
 </div>
 <footer>「멸망한 이세계로 전이했다」 세계관 설정집</footer>
 
@@ -245,12 +245,12 @@ const note=$('note'),bs=[...document.querySelectorAll('.burn div')];
 bs.forEach(d=>d.onclick=()=>{const on=!d.classList.contains('on');bs.forEach(x=>x.classList.remove('on'));if(on)d.classList.add('on');note.textContent=on?d.nextElementSibling.lastChild.textContent:'그림을 누르면 펼쳐진다.'});
 let cur='a',tab=-1; // tab -1: 기본 그림
 const pic=i=>{tab=i;const [t,n]=emo(cur)[i]||['기본',''];
-$('di').src=`img/${cur}${n}.webp`;$('di').alt=`${C[cur][0]}, ${t}`;$('da').textContent=i<0?C[cur][4]:`“${A[cur][i]}”`;
+$('di').src=`img/${cur}${n}.webp?v=2`;$('di').alt=`${C[cur][0]}, ${t}`;$('da').textContent=i<0?C[cur][4]:`“${A[cur][i]}”`;
 $('dt').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
 const show=k=>{cur=k;const c=C[k],g=G.find(x=>x[0]===c[3][0]);
 $('dn').textContent=c[0];$('dr').textContent=`${c[1]} / ${c[2]} / ${g[0]}(${g[1]})${c[3].slice(1)}`;
 $('dt').innerHTML=emo(k).map(([t],i)=>`<button type="button" data-t="${i}">${t}</button>`).join('');pic(-1);
-emo(k).forEach(([,n])=>{new Image().src=`img/${k}${n}.webp`});
+emo(k).forEach(([,n])=>{new Image().src=`img/${k}${n}.webp?v=2`});
 if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
 $('dt').onclick=e=>{const b=e.target.closest('[data-t]');if(b)pic(+b.dataset.t===tab?-1:+b.dataset.t)};
 const step=n=>show(K[(K.indexOf(cur)+n+K.length)%K.length]);
